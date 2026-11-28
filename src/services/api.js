@@ -843,6 +843,25 @@ publicApi.getHomeStats = () => {
 publicApi.getSahyogPaymentSettings = () => {
   return publicApi.get('/public/sahyog-payment-settings');
 };
+
+
+const jivandanAPI = {
+  lookupMember: (memberId, mobileNumber) =>
+    publicApi.post('/public/jivandan/member-lookup', { memberId, mobileNumber }),
+
+  startPayment: (memberId, mobileNumber) =>
+    publicApi.post('/public/jivandan/payment/start', { memberId, mobileNumber }),
+
+  getPaymentStatus: (referenceId) =>
+    publicApi.get(`/public/jivandan/payment/${encodeURIComponent(referenceId)}/status`),
+
+  getMembers: (params = {}) =>
+    publicApi.get('/public/jivandan/members', { params }),
+
+  getSummary: () =>
+    publicApi.get('/public/jivandan/summary'),
+};
+
 const receiptAPI = {
   uploadReceipt: (payload) => {
     return api.post('/receipts', payload);
@@ -853,4 +872,4 @@ const receiptAPI = {
   },
 };
 // Export all APIs
-export { adminAPI, managerAPI, publicAPI, receiptAPI };
+export { adminAPI, managerAPI, publicAPI, receiptAPI, jivandanAPI };

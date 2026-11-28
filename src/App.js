@@ -18,6 +18,7 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import AnnouncementPopup from './components/AnnouncementPopup';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import JivandanFloatingButton from './components/JivandanFloatingButton';
 
 // ============================================================
 // TEMPORARILY DISABLED:
@@ -62,6 +63,8 @@ import PendingProfilesList from './pages/PendingProfilesList';
 import BinUsersList from './pages/BinUsersList';
 import DeceasedMembersList from './pages/DeceasedMembersList';
 import Blog from './pages/Blog';
+import JivandanMembers from './pages/JivandanMembers';
+import JivandanPaymentResult from './pages/JivandanPaymentResult';
 
 const createPortalQueryClient = () =>
   new QueryClient({
@@ -200,6 +203,16 @@ const PortalRoutes = () => {
           element={page('deceasedMembers', DeceasedMembersList)}
         />
 
+        <Route
+          path="jivandan-members"
+          element={page('jivandanMembers', JivandanMembers)}
+        />
+
+        <Route
+          path="jivandan-payment-result"
+          element={page('jivandanPaymentResult', JivandanPaymentResult)}
+        />
+
         {/* ====================================================
             PROTECTED ROUTES
         ==================================================== */}
@@ -308,6 +321,7 @@ const PortalRoutes = () => {
       </Routes>
 
       <AnnouncementPopup />
+      <JivandanFloatingButton />
       <FloatingWhatsApp />
     </>
   );
@@ -501,6 +515,16 @@ function App() {
 
           <Route
             path="/deceased-members"
+            element={<LegacyTab1Redirect />}
+          />
+
+          <Route
+            path="/jivandan-members"
+            element={<LegacyTab1Redirect />}
+          />
+
+          <Route
+            path="/jivandan-payment-result"
             element={<LegacyTab1Redirect />}
           />
 

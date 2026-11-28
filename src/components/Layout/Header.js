@@ -319,6 +319,17 @@ const Header = () => {
       ),
     },
 
+    ...(
+      portal?.slug === 'tab1'
+        ? [
+            {
+              label: 'JIVANDAN MEMBERS',
+              path: path('/jivandan-members'),
+            },
+          ]
+        : []
+    ),
+
     {
       label: 'DELETED USERS',
 
