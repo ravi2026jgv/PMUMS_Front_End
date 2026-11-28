@@ -15,6 +15,8 @@ import {
   Paper,
   Stack,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import {
@@ -78,6 +80,7 @@ const DetailItem = ({ label, value }) => (
 );
 
 const JivandanDialog = ({ open, onClose }) => {
+  const [lookupMode, setLookupMode] = useState('memberId');
   const [form, setForm] = useState({ memberId: '', mobileNumber: '' });
   const [member, setMember] = useState(null);
   const [lookupLoading, setLookupLoading] = useState(false);
@@ -86,6 +89,7 @@ const JivandanDialog = ({ open, onClose }) => {
 
   useEffect(() => {
     if (!open) {
+      setLookupMode('memberId');
       setForm({ memberId: '', mobileNumber: '' });
       setMember(null);
       setLookupLoading(false);
@@ -110,11 +114,18 @@ const JivandanDialog = ({ open, onClose }) => {
 
   const handleLookup = async (event) => {
     event?.preventDefault();
-    const memberId = form.memberId.trim();
-    const mobileNumber = form.mobileNumber.replace(/\D/g, '');
+    const memberId = lookupMode === 'memberId' ? form.memberId.trim() : '';
+    const mobileNumber = lookupMode === 'mobile'
+      ? form.mobileNumber.replace(/\D/g, '')
+      : '';
 
-    if (!memberId || mobileNumber.length < 10) {
-      setError('कृपया सही सदस्य क्रमांक और पंजीकृत मोबाइल नंबर दर्ज करें।');
+    if (lookupMode === 'memberId' && !memberId) {
+      setError('कृपया सदस्य क्रमांक दर्ज करें।');
+      return;
+    }
+
+    if (lookupMode === 'mobile' && mobileNumber.length < 10) {
+      setError('कृपया सही पंजीकृत मोबाइल नंबर दर्ज करें।');
       return;
     }
 
@@ -128,7 +139,7 @@ const JivandanDialog = ({ open, onClose }) => {
       setError(
         getErrorMessage(
           err,
-          'दिए गए सदस्य क्रमांक एवं मोबाइल नंबर से कोई सदस्य नहीं मिला।',
+          'दिए गए सदस्य क्रमांक या मोबाइल नंबर से कोई सदस्य नहीं मिला।',
         ),
       );
     } finally {
@@ -141,10 +152,9 @@ const JivandanDialog = ({ open, onClose }) => {
       setPaymentLoading(true);
       setError('');
 
-      const response = await jivandanAPI.startPayment(
-        form.memberId.trim(),
-        form.mobileNumber.replace(/\D/g, ''),
-      );
+      // After lookup we already have the canonical member ID from the backend.
+      // Use it to start payment so no login/mobile re-entry is required.
+      const response = await jivandanAPI.startPayment(member.memberId, '');
 
       const { referenceId, paymentUrl } = response.data || {};
 
@@ -219,35 +229,71 @@ const JivandanDialog = ({ open, onClose }) => {
                 सदस्य की जानकारी सत्यापित करें
               </Typography>
               <Typography variant="body2" sx={{ color: COLORS.muted, mt: 0.6 }}>
-                अपने सदस्य क्रमांक और पंजीकृत मोबाइल नंबर से आगे बढ़ें।
+                सदस्य क्रमांक या पंजीकृत मोबाइल नंबर में से किसी एक से आगे बढ़ें। लॉगिन आवश्यक नहीं है।
               </Typography>
             </Box>
 
             {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
             <Stack spacing={2}>
-              <TextField
-                label="सदस्य क्रमांक / Member ID"
+              <ToggleButtonGroup
+                exclusive
                 fullWidth
-                autoFocus
-                value={form.memberId}
-                onChange={(e) => setForm((prev) => ({ ...prev, memberId: e.target.value }))}
-                disabled={lookupLoading}
-              />
-              <TextField
-                label="पंजीकृत मोबाइल नंबर"
-                fullWidth
-                inputMode="numeric"
-                value={form.mobileNumber}
-                onChange={(e) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    mobileNumber: e.target.value.replace(/\D/g, '').slice(0, 13),
-                  }))
-                }
-                disabled={lookupLoading}
-                helperText="वही मोबाइल नंबर दर्ज करें जो सदस्य प्रोफाइल में पंजीकृत है।"
-              />
+                value={lookupMode}
+                onChange={(_, value) => {
+                  if (!value || lookupLoading) return;
+                  setLookupMode(value);
+                  setForm({ memberId: '', mobileNumber: '' });
+                  setError('');
+                }}
+                sx={{
+                  '& .MuiToggleButton-root': {
+                    py: 1.1,
+                    borderColor: '#ddd6fe',
+                    color: COLORS.navy,
+                    fontWeight: 900,
+                    textTransform: 'none',
+                  },
+                  '& .Mui-selected': {
+                    bgcolor: '#ede9fe !important',
+                    color: `${COLORS.purple} !important`,
+                    borderColor: `${COLORS.purple} !important`,
+                  },
+                }}
+              >
+                <ToggleButton value="memberId">Member ID से खोजें</ToggleButton>
+                <ToggleButton value="mobile">Mobile Number से खोजें</ToggleButton>
+              </ToggleButtonGroup>
+
+              {lookupMode === 'memberId' ? (
+                <TextField
+                  label="सदस्य क्रमांक / Member ID"
+                  fullWidth
+                  autoFocus
+                  value={form.memberId}
+                  onChange={(e) =>
+                    setForm({ memberId: e.target.value, mobileNumber: '' })
+                  }
+                  disabled={lookupLoading}
+                  helperText="अपना सदस्य क्रमांक दर्ज करें।"
+                />
+              ) : (
+                <TextField
+                  label="पंजीकृत मोबाइल नंबर"
+                  fullWidth
+                  autoFocus
+                  inputMode="numeric"
+                  value={form.mobileNumber}
+                  onChange={(e) =>
+                    setForm({
+                      memberId: '',
+                      mobileNumber: e.target.value.replace(/\D/g, '').slice(0, 13),
+                    })
+                  }
+                  disabled={lookupLoading}
+                  helperText="अपने खाते में पंजीकृत मोबाइल नंबर दर्ज करें।"
+                />
+              )}
               <Button
                 type="submit"
                 variant="contained"
