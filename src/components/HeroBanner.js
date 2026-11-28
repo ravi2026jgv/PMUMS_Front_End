@@ -3,17 +3,13 @@ import {
   Box,
   Container,
   Typography,
-  Button,
-  Paper
+  Button
 } from '@mui/material';
-import {
-  AccountCircle
-} from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { red } from '@mui/material/colors';
 import { publicApi } from '../services/api';
 import { usePortal } from '../portal/PortalContext';
+import JivandanHeroButton from './JivandanHeroButton';
 
 const HeroBanner = ({ children }) => {
     const [statisticsContentHtml, setStatisticsContentHtml] = useState('');
@@ -51,11 +47,14 @@ const handleChannelClick = () => {
       }}
     >
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-        {/* User Icon */}
+        {/* Primary hero actions: WhatsApp channel + Jivandan membership */}
         <Box
           sx={{
             display: 'flex',
             justifyContent: 'center',
+            alignItems: 'center',
+            flexDirection: { xs: 'column', md: 'row' },
+            gap: { xs: 1.5, md: 2 },
             mb: 3
           }}
         >
@@ -106,6 +105,8 @@ const handleChannelClick = () => {
     पी एम यू एम कल्याण कोष
   </Typography>
 </Box>
+
+          <JivandanHeroButton />
         </Box>
 
         {/* Main Heading */}

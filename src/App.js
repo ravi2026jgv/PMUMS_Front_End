@@ -66,6 +66,9 @@ import Blog from './pages/Blog';
 import JivandanMembers from './pages/JivandanMembers';
 import JivandanPaymentResult from './pages/JivandanPaymentResult';
 
+// Retained for future reuse. The approved home design now uses JivandanHeroButton.
+const ENABLE_JIVANDAN_FLOATING_BUTTON = false;
+
 const createPortalQueryClient = () =>
   new QueryClient({
     defaultOptions: {
@@ -321,7 +324,7 @@ const PortalRoutes = () => {
       </Routes>
 
       <AnnouncementPopup />
-      <JivandanFloatingButton />
+      {ENABLE_JIVANDAN_FLOATING_BUTTON && <JivandanFloatingButton />}
       <FloatingWhatsApp />
     </>
   );
