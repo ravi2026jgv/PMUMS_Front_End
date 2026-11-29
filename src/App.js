@@ -53,6 +53,7 @@ import QueryManagement from './components/QueryManagement';
 import NonDonorList from './components/NonDonorList';
 import TeachersList from './pages/TeachersList';
 import NiyamawaliPage from './pages/Niyamawali';
+import AnnualNiyamawali from './pages/AnnualNiyamawali';
 import SahyogList from './pages/SahyogList';
 import AsahyogList from './pages/AsahyogList';
 import ContactUs from './pages/ContactUs';
@@ -164,6 +165,11 @@ const PortalRoutes = () => {
         <Route
           path="niyamawali"
           element={page('niyamawali', NiyamawaliPage)}
+        />
+
+        <Route
+          path="annual-niyamawali"
+          element={page('annualNiyamawali', AnnualNiyamawali)}
         />
 
         <Route
@@ -478,6 +484,11 @@ function App() {
 
           <Route
             path="/niyamawali"
+            element={<LegacyTab1Redirect />}
+          />
+
+          <Route
+            path="/annual-niyamawali"
             element={<LegacyTab1Redirect />}
           />
 

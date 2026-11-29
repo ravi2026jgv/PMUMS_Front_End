@@ -359,19 +359,7 @@ const JivandanDialog = ({ open, onClose }) => {
               </Grid>
             </Paper>
 
-            {member.jivandanDone ? (
-              <Alert
-                severity="success"
-                icon={<CheckCircleRounded fontSize="inherit" />}
-                sx={{ borderRadius: 3 }}
-              >
-                <Typography sx={{ fontWeight: 900 }}>जीवन दान पूर्ण है।</Typography>
-                <Typography variant="body2" sx={{ mt: 0.5 }}>
-                  सदस्यता अवधि: {formatDate(member.membershipStartDate)} से {formatDate(member.membershipEndDate)}
-                  {member.continuityNumber ? ` • निरंतर सदस्यता वर्ष: ${member.continuityNumber}` : ''}
-                </Typography>
-              </Alert>
-            ) : (
+            {!member.jivandanDone && (
               <Paper
                 sx={{
                   p: 2.4,

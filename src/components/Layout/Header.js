@@ -281,6 +281,17 @@ const Header = () => {
     },
 
     ...(
+      portal?.slug === 'tab1'
+        ? [
+            {
+              label: 'ANNUAL NIYAMAWALI',
+              path: path('/annual-niyamawali'),
+            },
+          ]
+        : []
+    ),
+
+    ...(
       showSelfDonationNav &&
       isFeatureEnabled(
         'selfDonation'
@@ -323,7 +334,7 @@ const Header = () => {
       portal?.slug === 'tab1'
         ? [
             {
-              label: 'JIVANDAN MEMBERS',
+              label: 'ANNUAL MEMBERS',
               path: path('/jivandan-members'),
             },
           ]

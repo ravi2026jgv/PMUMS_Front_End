@@ -190,7 +190,7 @@ const JivandanMembers = () => {
       setTotalPages(data.totalPages || 0);
       setTotalElements(data.totalElements || 0);
     } catch (err) {
-      setError(err?.response?.data?.message || 'जीवन दान सदस्य सूची लोड नहीं हो पाई। कृपया पुनः प्रयास करें।');
+      setError(err?.response?.data?.message || 'एनुअल मेंबर सूची लोड नहीं हो पाई। कृपया पुनः प्रयास करें।');
       setRows([]);
     } finally {
       setLoading(false);
@@ -262,12 +262,10 @@ const JivandanMembers = () => {
               <Stack direction="row" spacing={1} alignItems="center">
                 <VolunteerActivismRounded sx={{ color: COLORS.blue, fontSize: 34 }} />
                 <Typography variant="h4" sx={{ color: COLORS.navy, fontWeight: 900 }}>
-                  जीवन दान सदस्य सूची
+                  वार्षिक सदस्य सूची
                 </Typography>
               </Stack>
-              <Typography variant="body2" sx={{ color: COLORS.muted, mt: 0.8, maxWidth: 780 }}>
-                सभी सदस्यों की वार्षिक सदस्यता स्थिति। जीवन दान पूर्ण सदस्य हरे और शेष/समाप्त सदस्य लाल रंग में दिखाए गए हैं।
-              </Typography>
+             
             </Box>
             <Button
               variant="contained"
