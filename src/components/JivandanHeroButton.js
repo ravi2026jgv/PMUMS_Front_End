@@ -19,7 +19,7 @@ const JivandanHeroButton = () => {
   return (
     <>
       <Tooltip
-        title="वार्षिक सदस्यता हेतु जीवन दान करें"
+        title="वार्षिक सदस्यता हेतु पंजीयन करें"
         placement="bottom"
         arrow
       >
@@ -27,7 +27,7 @@ const JivandanHeroButton = () => {
           component="button"
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="वार्षिक सदस्यता जीवन दान दुर्घटना सहयोग"
+          aria-label="वार्षिक सदस्यता पंजीयन दुर्घटना सहयोग"
           sx={{
             width: { xs: 210, sm: 250 },
             minWidth: { xs: 210, sm: 250 },
@@ -135,7 +135,7 @@ const JivandanHeroButton = () => {
                 fontFamily: 'Noto Sans Devanagari, Poppins, Arial, sans-serif',
               }}
             >
-              जीवन दान
+              पंजीयन
             </Typography>
           </Box>
 

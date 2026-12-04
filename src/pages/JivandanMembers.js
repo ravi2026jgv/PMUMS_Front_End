@@ -271,7 +271,7 @@ const JivandanMembers = () => {
               <Typography sx={{ mt: 1, color: 'rgba(255,255,255,.9)', fontWeight: 600 }}>वार्षिक सदस्यता • जीवन दान • दुर्घटना सहयोग</Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems="center" justifyContent="center" sx={{ mt: 2.5 }}>
                 <Chip label={loading ? 'सूची लोड हो रही है...' : error ? 'रिकॉर्ड उपलब्ध नहीं' : `कुल ${totalElements.toLocaleString('hi-IN')} रिकॉर्ड`} sx={{ color: '#fff', fontWeight: 700, bgcolor: 'rgba(255,255,255,.16)', border: '1px solid rgba(255,255,255,.24)' }} />
-                <Button variant="contained" size="large" startIcon={<FavoriteRounded />} onClick={() => setDialogOpen(true)} sx={{ bgcolor: '#ef3b14', color: '#fff', fontWeight: 900, borderRadius: '14px', px: 2.8, '&:hover': { bgcolor: '#d92d0b' } }}>जीवनदान हेतु पंजीयन करें</Button>
+                <Button variant="contained" size="large" startIcon={<FavoriteRounded />} onClick={() => setDialogOpen(true)} sx={{ bgcolor: '#ef3b14', color: '#fff', fontWeight: 900, borderRadius: '14px', px: 2.8, '&:hover': { bgcolor: '#d92d0b' } }}>पंजीयन करें</Button>
               </Stack>
             </CardContent>
           </Card>
@@ -283,10 +283,10 @@ const JivandanMembers = () => {
               <StatCard icon={<GroupsRounded />} title="कुल सदस्य" value={summary ? (summary.totalMembers ?? 0).toLocaleString('hi-IN') : '—'} />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
-              <StatCard icon={<CheckCircleRounded />} title="जीवन दान पूर्ण" accent={COLORS.green} tint={COLORS.greenBg} value={summary ? (summary.jivandanCompleted ?? 0).toLocaleString('hi-IN') : '—'} />
+              <StatCard icon={<CheckCircleRounded />} title="पंजीयन पूर्ण" accent={COLORS.green} tint={COLORS.greenBg} value={summary ? (summary.jivandanCompleted ?? 0).toLocaleString('hi-IN') : '—'} />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
-              <StatCard icon={<PersonSearchRounded />} title="जीवन दान शेष" accent={COLORS.amber} tint={COLORS.amberBg} value={summary ? (summary.jivandanPending ?? 0).toLocaleString('hi-IN') : '—'} />
+              <StatCard icon={<PersonSearchRounded />} title="पंजीयन शेष" accent={COLORS.amber} tint={COLORS.amberBg} value={summary ? (summary.jivandanPending ?? 0).toLocaleString('hi-IN') : '—'} />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
               <StatCard

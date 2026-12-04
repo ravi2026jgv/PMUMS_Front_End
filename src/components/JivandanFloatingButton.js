@@ -13,7 +13,7 @@ const JivandanFloatingButton = () => {
 
   return (
     <>
-      <Tooltip title="वार्षिक सदस्यता हेतु जीवन दान करें" placement="left" arrow>
+      <Tooltip title="वार्षिक सदस्यता हेतु पंजीयन करें" placement="left" arrow>
         <Paper
           component="button"
           type="button"

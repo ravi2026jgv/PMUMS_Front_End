@@ -105,7 +105,7 @@ const JivandanPaymentResult = () => {
               <>
                 <CheckCircleRounded sx={{ fontSize: 76, color: '#15803d' }} />
                 <Typography variant="h4" sx={{ mt: 1, fontWeight: 900, color: '#166534' }}>
-                  जीवन दान सफल
+                  पंजीयन सफल
                 </Typography>
                 <Typography variant="body1" sx={{ mt: 1, color: '#475569' }}>
                   आपका भुगतान सफलतापूर्वक प्राप्त हो गया है और वार्षिक सदस्यता सक्रिय कर दी गई है।
@@ -146,7 +146,7 @@ const JivandanPaymentResult = () => {
                 Home
               </Button>
               <Button component={Link} to={path('/jivandan-members')} variant="contained" startIcon={<GroupsRounded />} sx={{ fontWeight: 900, bgcolor: '#6f5cc2' }}>
-                जीवन दान सूची देखें
+                पंजीयन सूची देखें
               </Button>
             </Stack>
           </Paper>
