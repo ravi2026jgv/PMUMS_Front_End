@@ -64,7 +64,7 @@ const statusLabel = (state) => {
     case 'LAPSED':
       return 'सदस्यता समाप्त';
     default:
-      return 'जीवन दान शेष';
+      return 'पंजीयन शेष';
   }
 };
 
@@ -80,7 +80,7 @@ const DetailItem = ({ label, value }) => (
 );
 
 const JivandanDialog = ({ open, onClose }) => {
-  const [lookupMode, setLookupMode] = useState('memberId');
+  const [lookupMode, setLookupMode] = useState('mobile');
   const [form, setForm] = useState({ memberId: '', mobileNumber: '' });
   const [member, setMember] = useState(null);
   const [lookupLoading, setLookupLoading] = useState(false);
@@ -89,7 +89,7 @@ const JivandanDialog = ({ open, onClose }) => {
 
   useEffect(() => {
     if (!open) {
-      setLookupMode('memberId');
+      setLookupMode('mobile');
       setForm({ memberId: '', mobileNumber: '' });
       setMember(null);
       setLookupLoading(false);
@@ -179,6 +179,8 @@ const JivandanDialog = ({ open, onClose }) => {
   };
 
   const resetLookup = () => {
+    setLookupMode("mobile");
+    setForm({ memberId: "", mobileNumber: "" });
     setMember(null);
     setError('');
   };
@@ -191,14 +193,16 @@ const JivandanDialog = ({ open, onClose }) => {
       maxWidth="sm"
       PaperProps={{
         sx: {
-          borderRadius: 4,
+          borderRadius: { xs: "24px", sm: "32px" },
+          bgcolor: "#fff",
+          fontFamily: "Noto Sans Devanagari, Poppins, Arial, sans-serif",
           overflow: 'hidden',
           boxShadow: '0 28px 80px rgba(33,25,63,0.28)',
         },
       }}
     >
       <DialogTitle sx={{ p: 0 }}>
-        <Box sx={{ bgcolor: COLORS.blue, color: '#fff', px: 3, py: 2.1 }}>
+        <Box sx={{ background: "linear-gradient(135deg, #221b43 0%, #30295c 48%, #3b3268 100%)", color: '#fff', px: 3, py: 2.1 }}>
           <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
             <Stack direction="row" spacing={1.2} alignItems="center">
               <FavoriteRounded />
@@ -211,7 +215,7 @@ const JivandanDialog = ({ open, onClose }) => {
                 </Typography>
               </Box>
             </Stack>
-            <IconButton onClick={onClose} disabled={paymentLoading} sx={{ color: '#fff' }}>
+            <IconButton aria-label="बंद करें" onClick={onClose} disabled={paymentLoading} sx={{ color: '#fff' }}>
               <CloseRounded />
             </IconButton>
           </Stack>
@@ -220,7 +224,7 @@ const JivandanDialog = ({ open, onClose }) => {
         <Box sx={{ height: 6, bgcolor: COLORS.yellow }} />
       </DialogTitle>
 
-      <DialogContent sx={{ px: { xs: 2, sm: 3 }, py: 3 }}>
+      <DialogContent sx={{ px: { xs: 2, sm: 3 }, py: 3, "& .MuiOutlinedInput-root": { borderRadius: "14px", bgcolor: "#fff", "&.Mui-focused fieldset": { borderColor: COLORS.purple } } }}>
         {!member ? (
           <Box component="form" onSubmit={handleLookup}>
             <Box sx={{ textAlign: 'center', mb: 2.5 }}>
@@ -229,7 +233,7 @@ const JivandanDialog = ({ open, onClose }) => {
                 सदस्य की जानकारी सत्यापित करें
               </Typography>
               <Typography variant="body2" sx={{ color: COLORS.muted, mt: 0.6 }}>
-                सदस्य क्रमांक या पंजीकृत मोबाइल नंबर में से किसी एक से आगे बढ़ें। लॉगिन आवश्यक नहीं है।
+                पंजीकृत मोबाइल नंबर या सदस्य क्रमांक में से किसी एक से आगे बढ़ें। लॉगिन आवश्यक नहीं है।
               </Typography>
             </Box>
 
@@ -261,8 +265,8 @@ const JivandanDialog = ({ open, onClose }) => {
                   },
                 }}
               >
-                <ToggleButton value="memberId">Member ID से खोजें</ToggleButton>
-                <ToggleButton value="mobile">Mobile Number से खोजें</ToggleButton>
+                <ToggleButton value="mobile">मोबाइल नंबर से खोजें</ToggleButton>
+                <ToggleButton value="memberId">सदस्य क्रमांक से खोजें</ToggleButton>
               </ToggleButtonGroup>
 
               {lookupMode === 'memberId' ? (
@@ -282,7 +286,8 @@ const JivandanDialog = ({ open, onClose }) => {
                   label="पंजीकृत मोबाइल नंबर"
                   fullWidth
                   autoFocus
-                  inputMode="numeric"
+                  type="tel"
+                  inputProps={{ inputMode: "numeric", autoComplete: "tel" }}
                   value={form.mobileNumber}
                   onChange={(e) =>
                     setForm({
@@ -302,7 +307,8 @@ const JivandanDialog = ({ open, onClose }) => {
                 startIcon={lookupLoading ? <CircularProgress size={18} color="inherit" /> : <VerifiedRounded />}
                 sx={{
                   py: 1.25,
-                  borderRadius: 2.5,
+                  borderRadius: "14px",
+                  textTransform: "none",
                   fontWeight: 900,
                   bgcolor: COLORS.purple,
                   '&:hover': { bgcolor: '#5946ac' },
@@ -414,7 +420,8 @@ const JivandanDialog = ({ open, onClose }) => {
               sx={{
                 px: 3,
                 py: 1.1,
-                borderRadius: 2.5,
+                borderRadius: "14px",
+                  textTransform: "none",
                 fontWeight: 900,
                 bgcolor: COLORS.red,
                 '&:hover': { bgcolor: '#d92d0b' },

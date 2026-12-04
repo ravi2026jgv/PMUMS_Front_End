@@ -82,13 +82,15 @@ const statusChipSx = (state, done) => {
   return { bgcolor: '#fee2e2', color: '#991b1b' };
 };
 
-const StatCard = ({ icon, title, value, caption }) => (
+const StatCard = ({ icon, title, value, caption, accent = COLORS.purple, tint = "#f4f2fb" }) => (
   <Card
     variant="outlined"
     sx={{
       height: '100%',
-      borderRadius: 3,
+      borderRadius: "24px",
       borderColor: COLORS.border,
+      borderTop: `4px solid ${accent}`,
+      bgcolor: "#fff",
       boxShadow: '0 8px 24px rgba(33,25,63,0.06)',
     }}
   >
@@ -101,8 +103,8 @@ const StatCard = ({ icon, title, value, caption }) => (
             borderRadius: 2.2,
             display: 'grid',
             placeItems: 'center',
-            bgcolor: '#f4f2fb',
-            color: COLORS.purple,
+            bgcolor: tint,
+            color: accent,
           }}
         >
           {icon}
@@ -111,7 +113,7 @@ const StatCard = ({ icon, title, value, caption }) => (
           <Typography variant="caption" sx={{ color: COLORS.muted, fontWeight: 800 }}>
             {title}
           </Typography>
-          <Typography variant="h5" sx={{ color: COLORS.navy, fontWeight: 900, lineHeight: 1.15 }}>
+          <Typography variant="h4" sx={{ color: accent, fontSize: { xs: "1.65rem", md: "2rem" }, fontWeight: 900, lineHeight: 1.25, fontVariantNumeric: "tabular-nums" }}>
             {value}
           </Typography>
           {caption && (
@@ -128,6 +130,8 @@ const StatCard = ({ icon, title, value, caption }) => (
 const JivandanMembers = () => {
   const [rows, setRows] = useState([]);
   const [summary, setSummary] = useState(null);
+  const [summaryError, setSummaryError] = useState(false);
+  const [appliedFilters, setAppliedFilters] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [page, setPage] = useState(0);
@@ -162,9 +166,11 @@ const JivandanMembers = () => {
 
   const loadSummary = useCallback(async () => {
     try {
+      setSummaryError(false);
       const response = await jivandanAPI.getSummary();
       setSummary(response.data);
     } catch (err) {
+      setSummaryError(true);
       console.error('Unable to load Jivandan summary', err);
     }
   }, []);
@@ -192,6 +198,8 @@ const JivandanMembers = () => {
     } catch (err) {
       setError(err?.response?.data?.message || 'एनुअल मेंबर सूची लोड नहीं हो पाई। कृपया पुनः प्रयास करें।');
       setRows([]);
+      setTotalElements(0);
+      setTotalPages(0);
     } finally {
       setLoading(false);
     }
@@ -220,12 +228,14 @@ const JivandanMembers = () => {
 
   const applyFilters = () => {
     setPage(0);
+    setAppliedFilters({ ...filters });
     loadMembers(0, filters);
   };
 
   const clearFilters = () => {
     const empty = { sambhagId: '', districtId: '', blockId: '', userId: '', name: '', mobile: '' };
     setFilters(empty);
+    setAppliedFilters({});
     setDistrictOptions([]);
     setBlockOptions([]);
     setPage(0);
@@ -248,57 +258,49 @@ const JivandanMembers = () => {
           py: { xs: 4, md: 5 },
           background: 'linear-gradient(180deg, #f7f5ff 0%, #ffffff 45%)',
           minHeight: '70vh',
+          '& .MuiTypography-root, & .MuiButton-root, & .MuiChip-root, & .MuiTableCell-root, & .MuiInputBase-root': { fontFamily: 'Noto Sans Devanagari, Poppins, Arial, sans-serif' },
         }}
       >
         <Container maxWidth="xl">
-          <Stack
-            direction={{ xs: 'column', md: 'row' }}
-            alignItems={{ xs: 'flex-start', md: 'center' }}
-            justifyContent="space-between"
-            spacing={2}
-            sx={{ mb: 3 }}
-          >
-            <Box>
-              <Stack direction="row" spacing={1} alignItems="center">
-                <VolunteerActivismRounded sx={{ color: COLORS.blue, fontSize: 34 }} />
-                <Typography variant="h4" sx={{ color: COLORS.navy, fontWeight: 900 }}>
-                  वार्षिक सदस्य सूची
-                </Typography>
+          <Card elevation={0} sx={{ mb: 4, borderRadius: { xs: '28px', md: '38px' }, background: 'linear-gradient(135deg, #221b43 0%, #30295c 48%, #3b3268 100%)', color: '#fff', borderTop: '7px solid #6f5cc2', boxShadow: '0 30px 90px rgba(34,27,67,0.22)' }}>
+            <CardContent sx={{ p: { xs: 3, md: 5 }, textAlign: 'center' }}>
+              <Box sx={{ width: 70, height: 70, mx: 'auto', mb: 2, borderRadius: '22px', display: 'grid', placeItems: 'center', bgcolor: 'rgba(255,255,255,.16)', border: '1px solid rgba(255,255,255,.25)' }}>
+                <VolunteerActivismRounded sx={{ fontSize: 38, color: '#fff' }} />
+              </Box>
+              <Typography variant="h3" sx={{ fontWeight: 800, fontSize: { xs: '2rem', md: '3rem' } }}>वार्षिक सदस्य सूची</Typography>
+              <Typography sx={{ mt: 1, color: 'rgba(255,255,255,.9)', fontWeight: 600 }}>वार्षिक सदस्यता • जीवन दान • दुर्घटना सहयोग</Typography>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems="center" justifyContent="center" sx={{ mt: 2.5 }}>
+                <Chip label={loading ? 'सूची लोड हो रही है...' : error ? 'रिकॉर्ड उपलब्ध नहीं' : `कुल ${totalElements.toLocaleString('hi-IN')} रिकॉर्ड`} sx={{ color: '#fff', fontWeight: 700, bgcolor: 'rgba(255,255,255,.16)', border: '1px solid rgba(255,255,255,.24)' }} />
+                <Button variant="contained" size="large" startIcon={<FavoriteRounded />} onClick={() => setDialogOpen(true)} sx={{ bgcolor: '#ef3b14', color: '#fff', fontWeight: 900, borderRadius: '14px', px: 2.8, '&:hover': { bgcolor: '#d92d0b' } }}>जीवनदान हेतु पंजीयन करें</Button>
               </Stack>
-             
-            </Box>
-            <Button
-              variant="contained"
-              size="large"
-              startIcon={<FavoriteRounded />}
-              onClick={() => setDialogOpen(true)}
-              sx={{ bgcolor: '#ef3b14', fontWeight: 900, borderRadius: 2.5, px: 2.8, '&:hover': { bgcolor: '#d92d0b' } }}
-            >
-              जीवन दान करें
-            </Button>
-          </Stack>
+            </CardContent>
+          </Card>
 
+          {summaryError && <Alert severity="warning" sx={{ mb: 2 }} action={<Button color="inherit" onClick={loadSummary}>पुनः प्रयास करें</Button>}>सदस्यता के आँकड़े उपलब्ध नहीं हैं।</Alert>}
+          <Typography sx={{ color: COLORS.navy, fontWeight: 800, mb: 1.5 }}>समग्र सदस्यता आँकड़े</Typography>
           <Grid container spacing={2} sx={{ mb: 3 }}>
             <Grid item xs={12} sm={6} md={3}>
-              <StatCard icon={<GroupsRounded />} title="कुल सदस्य" value={(summary?.totalMembers ?? 0).toLocaleString('en-IN')} />
+              <StatCard icon={<GroupsRounded />} title="कुल सदस्य" value={summary ? (summary.totalMembers ?? 0).toLocaleString('hi-IN') : '—'} />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
-              <StatCard icon={<CheckCircleRounded />} title="जीवन दान पूर्ण" value={(summary?.jivandanCompleted ?? 0).toLocaleString('en-IN')} />
+              <StatCard icon={<CheckCircleRounded />} title="जीवन दान पूर्ण" accent={COLORS.green} tint={COLORS.greenBg} value={summary ? (summary.jivandanCompleted ?? 0).toLocaleString('hi-IN') : '—'} />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
-              <StatCard icon={<PersonSearchRounded />} title="जीवन दान शेष" value={(summary?.jivandanPending ?? 0).toLocaleString('en-IN')} />
+              <StatCard icon={<PersonSearchRounded />} title="जीवन दान शेष" accent={COLORS.amber} tint={COLORS.amberBg} value={summary ? (summary.jivandanPending ?? 0).toLocaleString('hi-IN') : '—'} />
             </Grid>
             <Grid item xs={12} sm={6} md={3}>
               <StatCard
                 icon={<PaymentsRounded />}
                 title="वार्षिक सहयोग"
-                value={amountText}
-                caption={`${summary?.completionPercentage ?? 0}% पूर्णता`}
+                value={summary ? amountText : "—"}
+                caption={summary ? `${summary.completionPercentage ?? 0}% पूर्णता` : ""}
               />
             </Grid>
           </Grid>
 
-          <Paper variant="outlined" sx={{ p: 2.2, borderRadius: 3, borderColor: COLORS.border, mb: 2.5 }}>
+          <Paper variant="outlined" sx={{ p: { xs: 2.5, md: 3.5 }, borderRadius: '28px', borderColor: COLORS.border, borderTop: '7px solid #6f5cc2', bgcolor: '#fff', boxShadow: '0 24px 70px rgba(34,27,67,.10)', mb: 3, '& .MuiOutlinedInput-root': { borderRadius: '14px', bgcolor: '#fff' } }}>
+            <Typography sx={{ color: COLORS.navy, fontWeight: 900, fontSize: '1.35rem', mb: .5 }}>खोज और फिल्टर</Typography>
+            <Typography sx={{ color: COLORS.muted, fontWeight: 600, mb: 2.5 }}>संभाग, जिला, ब्लॉक, सदस्य क्रमांक, नाम या मोबाइल नंबर से सदस्य खोजें।</Typography>
             <Grid container spacing={1.5} alignItems="center">
               <Grid item xs={12} sm={6} md={2}>
                 <FormControl fullWidth size="small">
@@ -348,7 +350,7 @@ const JivandanMembers = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Member ID"
+                  placeholder="सदस्य क्रमांक"
                   value={filters.userId}
                   onChange={(e) => setFilters((prev) => ({ ...prev, userId: e.target.value }))}
                 />
@@ -367,17 +369,17 @@ const JivandanMembers = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="मोबाइल खोजें"
+                  placeholder="मोबाइल नंबर से खोजें"
                   value={filters.mobile}
                   onChange={(e) => setFilters((prev) => ({ ...prev, mobile: e.target.value.replace(/\D/g, '').slice(0, 10) }))}
                 />
               </Grid>
               <Grid item xs={12}>
                 <Stack direction="row" spacing={1} justifyContent="flex-end">
-                  <Button startIcon={<RefreshRounded />} onClick={clearFilters} sx={{ fontWeight: 800 }}>
+                  <Button startIcon={<RefreshRounded />} onClick={clearFilters} variant="outlined" sx={{ fontWeight: 800, color: COLORS.purple, borderColor: COLORS.purple, borderRadius: "14px" }}>
                     साफ करें
                   </Button>
-                  <Button variant="contained" startIcon={<SearchRounded />} onClick={applyFilters} sx={{ bgcolor: COLORS.purple, fontWeight: 900 }}>
+                  <Button variant="contained" startIcon={<SearchRounded />} onClick={applyFilters} sx={{ bgcolor: COLORS.purple, fontWeight: 900, borderRadius: "14px", "&:hover": { bgcolor: "#5946ac" } }}>
                     खोजें
                   </Button>
                 </Stack>
@@ -387,10 +389,10 @@ const JivandanMembers = () => {
 
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
-          <Paper variant="outlined" sx={{ borderRadius: 3, borderColor: COLORS.border, overflow: 'hidden' }}>
+          <Paper variant="outlined" sx={{ borderRadius: "24px", bgcolor: "#fff", borderColor: COLORS.border, overflow: 'hidden' }}>
             <Box sx={{ px: 2.2, py: 1.5, bgcolor: '#faf9ff', borderBottom: `1px solid ${COLORS.border}` }}>
               <Typography variant="body2" sx={{ color: COLORS.muted, fontWeight: 800 }}>
-                कुल रिकॉर्ड: {totalElements.toLocaleString('en-IN')}
+                {loading ? "सूची लोड हो रही है..." : error ? "रिकॉर्ड उपलब्ध नहीं" : `कुल रिकॉर्ड: ${totalElements.toLocaleString("hi-IN")}`}
               </Typography>
             </Box>
 
@@ -425,8 +427,8 @@ const JivandanMembers = () => {
                         key={row.id}
                         hover
                         sx={{
-                          bgcolor: row.jivandanDone ? COLORS.greenBg : COLORS.redBg,
-                          '&:hover': { bgcolor: row.jivandanDone ? '#dcfce7' : '#ffe4e6' },
+                          bgcolor: row.jivandanDone ? '#f5fcf7' : '#fff',
+                          '&:hover': { bgcolor: '#f4f2fb' },
                         }}
                       >
                         <TableCell sx={{ fontWeight: 900, color: COLORS.navy }}>{row.registrationNumber || row.id}</TableCell>
@@ -467,7 +469,7 @@ const JivandanMembers = () => {
                   onChange={(_, nextPage) => {
                     const zeroBased = nextPage - 1;
                     setPage(zeroBased);
-                    loadMembers(zeroBased, filters);
+                    loadMembers(zeroBased, appliedFilters);
                   }}
                 />
               </Box>
