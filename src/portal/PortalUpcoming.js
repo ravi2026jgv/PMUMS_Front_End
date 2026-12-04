@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Button, Container, Paper, Typography } from '@mui/material';
 import { ArrowBackRounded, ScheduleRounded } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
 const PortalUpcoming = ({ portal }) => {
   const navigate = useNavigate();
@@ -12,6 +12,8 @@ const PortalUpcoming = ({ portal }) => {
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
+        flexDirection: 'column',
+        justifyContent: 'center',
         background: 'linear-gradient(135deg, #f4f2fb 0%, #f5f3ed 100%)',
       }}
     >
@@ -43,6 +45,11 @@ const PortalUpcoming = ({ portal }) => {
           </Button>
         </Paper>
       </Container>
+      <Box component="footer" sx={{ mt: 3, px: 2, pb: 2, textAlign: 'center' }}>
+        <Box component={RouterLink} to="/privacy-policy" sx={{ color: '#221b43', fontWeight: 600, fontSize: '0.9rem', textDecoration: 'underline' }}>
+          Privacy Policy (गोपनीयता नीति)
+        </Box>
+      </Box>
     </Box>
   );
 };

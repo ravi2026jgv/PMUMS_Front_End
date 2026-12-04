@@ -57,6 +57,7 @@ import AnnualNiyamawali from './pages/AnnualNiyamawali';
 import SahyogList from './pages/SahyogList';
 import AsahyogList from './pages/AsahyogList';
 import ContactUs from './pages/ContactUs';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import DeathCase from './components/DeathCase';
 import SelfDonation from './pages/SelfDonationPage';
 import ZeroUtrList from './pages/ZeroUtrList';
@@ -429,6 +430,10 @@ function App() {
           {/* ==================================================
               PORTAL ROUTES
           ================================================== */}
+
+          {/* One public privacy policy shared across all portals and apps. */}
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/portal/:portalSlug/privacy-policy" element={<Navigate to="/privacy-policy" replace />} />
 
           <Route
             path="/portal/:portalSlug/*"

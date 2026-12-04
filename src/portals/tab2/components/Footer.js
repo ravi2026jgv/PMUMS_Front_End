@@ -1009,6 +1009,13 @@ const Tab2Footer = () => {
       Jyoti Global Ventures
     </Box>
   </Typography>
+  <Link
+    component={RouterLink}
+    to="/privacy-policy"
+    sx={{ display: 'inline-block', mt: 1.2, color: '#ffffff', fontFamily: 'Noto Sans Devanagari, Arial, sans-serif', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px', '&:hover': { color: '#e0d9ff' } }}
+  >
+    Privacy Policy (गोपनीयता नीति)
+  </Link>
 </Box>
       </Container>
     </Box>

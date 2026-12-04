@@ -3218,6 +3218,11 @@ const PortalSelector = () => {
             >
               पी.एम.यू.एम.एस. कर्मचारी कल्याण कोष
             </Typography>
+            <Box sx={{ textAlign: 'center', mt: 1.5 }}>
+              <Box component="a" href="/privacy-policy" sx={{ color: '#fff', fontFamily: DEVANAGARI_FONT, fontSize: '0.85rem', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                Privacy Policy (गोपनीयता नीति)
+              </Box>
+            </Box>
           </Container>
         </Box>
       </Box>
